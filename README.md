@@ -100,9 +100,8 @@ We have provided a fully automated PowerShell script to demonstrate the entire u
 **Automated Testing (PowerShell):**
 1. Keep the Spring Boot server running in your IDE or first terminal.
 2. Open a **new** PowerShell window.
-3. Navigate to the project directory and execute the test script:
+3. Navigate to the project directory where you cloned it and execute the test script:
    ```powershell
-   cd "C:\Users\RANJAN KUMAR\OneDrive\Desktop\firstclub"
    .\test-scenarios.ps1
    ```
 
