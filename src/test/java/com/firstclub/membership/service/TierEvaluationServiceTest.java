@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,7 +47,7 @@ class TierEvaluationServiceTest {
         gold.setMinOrders(5);
         gold.setMinOrderValue(new BigDecimal("500"));
 
-        when(tierRepository.findAll()).thenReturn(List.of(silver, gold));
+        when(tierRepository.findAll()).thenReturn(new ArrayList<>(List.of(silver, gold)));
 
         MembershipTier result = evaluationService.evaluateEligibleTier(user);
 
@@ -71,7 +72,7 @@ class TierEvaluationServiceTest {
         gold.setMinOrders(5);
         gold.setMinOrderValue(new BigDecimal("500"));
 
-        when(tierRepository.findAll()).thenReturn(List.of(silver, gold));
+        when(tierRepository.findAll()).thenReturn(new ArrayList<>(List.of(silver, gold)));
 
         MembershipTier result = evaluationService.evaluateEligibleTier(user);
 

@@ -25,7 +25,10 @@ public class MembershipTier {
     
     private String requiredCohort; // If null, applicable to all
 
+    // CascadeType.ALL: If this tier is saved/deleted, automatically save/delete all its benefits.
+    // @JsonIgnoreProperties: Prevents infinite JSON recursion (Tier -> Benefit -> Tier).
     @OneToMany(mappedBy = "tier", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JsonIgnoreProperties("tier")
     private List<TierBenefit> benefits = new ArrayList<>();
 }
+

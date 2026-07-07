@@ -9,9 +9,13 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Global exception handler for the application.
+ */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
+    /** Handles 404 Not Found errors. */
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Object> handleResourceNotFoundException(ResourceNotFoundException ex) {
         Map<String, Object> body = new HashMap<>();
@@ -20,6 +24,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
     }
 
+    /** Handles 400 Bad Request errors for subscriptions. */
     @ExceptionHandler(SubscriptionException.class)
     public ResponseEntity<Object> handleSubscriptionException(SubscriptionException ex) {
         Map<String, Object> body = new HashMap<>();
@@ -28,6 +33,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
     
+    /** Generic fallback handler for 500 Internal Server Errors. */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleGenericException(Exception ex) {
         Map<String, Object> body = new HashMap<>();
